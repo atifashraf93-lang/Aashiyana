@@ -8,7 +8,7 @@
   var PREFIX = 'aashiyana.';
   var FEATURES = true; /* false: only open count, time and version are sent (no feature names) */
   var FIXED = true; /* true: notices float at the top instead of sitting in #tab-home */
-  var VER = '2026.10.26';
+  var VER = '2026.12.11';
   var CONTENT_URL = 'https://raw.githubusercontent.com/atifashraf93-lang/aashiyana/main/content.json';
   var STATS_URL = 'https://script.google.com/macros/s/AKfycbwHw9csC2VqvVvnAyLkdf60jd37NoJ1hvCTIlsIimGYgRBansAjn8zgfVcd3ZmIleMZ/exec';
 
