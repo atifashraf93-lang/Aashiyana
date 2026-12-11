@@ -29,7 +29,7 @@
 
   function check() {
     s('chk', Date.now());
-    return fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=15').then(function (r) { return r.json(); }).then(function (rs) {
+    return fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=15&t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (rs) {
       var best = null;
       (rs || []).forEach(function (x) {
         var m = /^apk-(\d+)$/.exec(x.tag_name || ''); if (!m || !x.assets || (best && +m[1] <= best.n)) return;

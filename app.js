@@ -391,5 +391,11 @@
   showTab('home');
   scheduleReminders();
   setTimeout(function () { var s = $('#splash'); s.classList.add('gone'); setTimeout(function () { s.remove(); }, 800); }, 1400);
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () { /* offline cache unavailable */ });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+      /* the app's files are already on the phone: an old offline cache only hid updates, so remove it */
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () { /* ignore */ });
+      if (window.caches) caches.keys().then(function (k) { k.forEach(function (x) { caches.delete(x); }); }).catch(function () { /* ignore */ });
+    } else navigator.serviceWorker.register('sw.js').catch(function () { /* offline cache unavailable */ });
+  }
 })();
