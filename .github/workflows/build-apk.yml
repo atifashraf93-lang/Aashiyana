@@ -28,7 +28,7 @@ jobs:
       - name: Prepare web folder
         run: |
           mkdir -p www
-          cp -r img www/
+          cp -r img fonts www/
           cp index.html updater.js art.js data.js plants2.js recipes1.js recipes2.js dishart.js photocredits.js photos.js extras.js remote.js app.js kitchen.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png www/
 
       - name: Install dependencies
